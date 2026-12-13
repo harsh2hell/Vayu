@@ -36,6 +36,13 @@ async function request(path, { method = 'GET', body, form, timeout = 20000, auth
       ? 'The VAYU server took too long to answer.'
       : 'Cannot reach the VAYU server. Check that the backend is running.', 0);
   }
+  const isJson = (res.headers.get('content-type') || '').includes('application/json');
+  if (!isJson) {
+    // A web page instead of data means the API address is wrong or unset for this build.
+    throw new ApiError(API_BASE
+      ? `The VAYU server at ${API_BASE} did not return data (HTTP ${res.status}).`
+      : 'This copy of VAYU was built without VITE_API_URL, so it does not know where the backend is.', res.status);
+  }
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const detail = data?.detail;
