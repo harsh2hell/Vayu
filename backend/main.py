@@ -38,6 +38,7 @@ from .routers.analytics import router as analytics_router
 from .routers.training import router as training_router
 from .routers.wind import router as wind_router
 from .routers.notifications import router as notifications_router
+from .routers.live import router as live_router
 
 # FastAPI Application Instance
 app = FastAPI(
@@ -77,9 +78,14 @@ if _custom_origins_env:
         if _cleaned and _cleaned not in _allowed_origins:
             _allowed_origins.append(_cleaned)
 
+# Outside production, accept any localhost / 127.0.0.1 port so the dev server
+# can run on whatever port Vite picks (5173, 5174, 5199, ...).
+_dev_origin_regex = None if is_prod else r"^http://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$"
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed_origins,
+    allow_origin_regex=_dev_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -106,6 +112,12 @@ async def startup_event():
             telemetry_worker.start()
         except Exception as e:
             print(f"⚠️ [VAYU Startup] Telemetry poller start error: {e}")
+        try:
+            # GDACS is slow (10-25 s); start the first live-feed sync in the background.
+            from .services.live import hub as live_hub
+            live_hub.start()
+        except Exception as e:
+            print(f"⚠️ [VAYU Startup] Live cyclone feed warm-up error: {e}")
 
     await startup_model_verification()
 
@@ -167,6 +179,7 @@ app.include_router(analytics_router)
 app.include_router(training_router)
 app.include_router(wind_router)
 app.include_router(notifications_router)
+app.include_router(live_router)
 
 
 # -------------------------------------------------------------

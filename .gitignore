@@ -56,3 +56,8 @@ android/**/google-services.json
 firebase-credentials.json
 
 
+
+# Runtime snapshot of the live intelligence hub
+backend/data/live_snapshot.json
+backend/data/live_snapshot.tmp
+backend/data/live_feed_cache.json

@@ -6,7 +6,7 @@ from ..services.geojson_service import geojson_service
 from ..services.ibtracs_importer import ibtracs_importer
 from ..services.gdacs_importer import gdacs_importer
 
-from ..services.live_cyclone_feed import get_live_cyclone_catalog, fetch_live_national_news
+from ..services.live import hub
 
 router = APIRouter(prefix="/api/v1/cyclones", tags=["Cyclone Systems & Best-Tracks"])
 
@@ -17,22 +17,17 @@ def get_live_cyclones_feed():
     Fetches contemporary and newly detected live cyclones from GDACS, JTWC, and IMD,
     along with real-time national meteorological news.
     """
-    try:
-        data = get_live_cyclone_catalog()
-        return data
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Live feed error: {str(e)}")
+    # Kept for older clients; the current API is /api/live/storms.
+    return {"status": "SYNCING" if hub._state["updated_at"] is None else "OK",
+            "updated_at": hub._state["updated_at"], "storms": hub.storms()}
 
 @router.get("/live-news")
 def get_live_news_feed():
     """
     Returns real-time cyclone and disaster news feeds from national agencies and media.
     """
-    try:
-        news = fetch_live_national_news()
-        return {"success": True, "count": len(news), "news": news}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"News feed error: {str(e)}")
+    news = hub.headlines()
+    return {"success": True, "count": len(news), "news": news}
 
 @router.get("/genesis-watch")
 def get_cyclogenesis_watch_feed(basin: str = Query("Bay of Bengal", description="Basin name")):

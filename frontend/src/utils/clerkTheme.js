@@ -1,43 +1,36 @@
-/**
- * Global Clerk Light Theme Configuration
- * Displays "Sign in" header title with clean left-alignment directly
- * on top of the "Email address or username" input field.
- */
+// Clerk's sign-in form, restyled to VAYU's chart-paper tokens and set flat on the page.
 export const clerkLightTheme = {
   variables: {
-    colorPrimary: '#0284c7', // Sky-600
-    colorBackground: '#ffffff',
-    colorText: '#0f172a', // Slate-900
-    colorTextSecondary: '#64748b', // Slate-500
-    colorInputBackground: '#ffffff',
-    colorInputText: '#0f172a',
-    colorNeutral: '#0f172a',
-    colorDanger: '#ef4444',
-    borderRadius: '0.875rem',
+    colorPrimary: '#0B6E79',
+    colorBackground: '#FAFCFC',
+    colorText: '#0E2233',
+    colorTextSecondary: '#3C5263',
+    colorInputBackground: '#FAFCFC',
+    colorInputText: '#0E2233',
+    colorNeutral: '#0E2233',
+    colorDanger: '#C8322B',
+    colorSuccess: '#2E7D4F',
+    fontFamily: 'Archivo, system-ui, sans-serif',
+    fontSize: '15px',
+    borderRadius: '6px',
   },
   elements: {
     rootBox: 'w-full',
-    logoBox: '!hidden hidden',
-    logoImage: '!hidden hidden',
-    card: 'bg-white shadow-xl border border-slate-200/90 rounded-2xl p-6 sm:p-8 text-slate-900',
-    header: 'text-center items-center !items-center !text-center w-full mb-3',
-    headerBox: 'text-center items-center !items-center !text-center w-full',
-    headerTitle: 'text-slate-900 font-bold text-xl sm:text-2xl font-heading text-center !text-center tracking-tight mb-1',
-    headerSubtitle: '!hidden hidden',
-    socialButtons: 'flex flex-col gap-2 w-full mb-3',
-    socialButtonsBlockButton: 'border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold py-2.5 px-4 shadow-xs hover:shadow-sm transition-all rounded-xl flex items-center justify-center gap-2 cursor-pointer w-full',
-    socialButtonsBlockButtonText: 'text-slate-700 font-semibold text-xs',
-    socialButtonsProviderIcon: 'w-4 h-4 shrink-0',
-    formButtonPrimary: 'bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm py-2.5 shadow-sm hover:shadow-md transition-all cursor-pointer rounded-xl',
-    formFieldInput: 'bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 rounded-xl text-sm py-2.5 shadow-2xs transition-all',
-    formFieldLabel: 'text-slate-700 text-xs font-semibold mb-1 text-left',
-    footerActionLink: 'text-sky-600 hover:text-sky-700 text-xs font-semibold transition-colors',
-    footerActionText: 'text-slate-500 text-xs',
-    identityPreviewText: 'text-slate-800 text-xs font-medium',
-    identityPreviewEditButton: 'text-sky-600 hover:text-sky-700 text-xs font-semibold',
-    dividerRow: 'my-3 flex items-center justify-between w-full',
-    dividerLine: 'bg-slate-200 flex-1 h-[1px]',
-    dividerText: 'text-slate-400 text-[11px] font-mono uppercase tracking-wider px-2.5',
-    footer: 'border-t border-slate-100 mt-4 pt-4'
-  }
+    cardBox: '!w-full !max-w-none !shadow-none !border-0 !rounded-none !bg-transparent',
+    card: '!w-full !shadow-none !border-0 !bg-transparent !p-0 !gap-6',
+    header: '!hidden',
+    logoBox: '!hidden',
+    socialButtonsBlockButton: '!border-[#C9D6DA] !bg-[#FAFCFC] hover:!bg-[#D3E6E8] !py-2.5',
+    socialButtonsBlockButtonText: '!font-semibold !text-[#0E2233]',
+    dividerLine: '!bg-[#C9D6DA]',
+    dividerText: '!text-[#6C8191] !text-sm',
+    formFieldLabel: '!text-[15px] !font-medium !text-[#0E2233]',
+    formFieldInput: '!border-[#C9D6DA] !py-2.5 !shadow-none',
+    formButtonPrimary: '!bg-[#0B6E79] hover:!bg-[#075560] !py-2.5 !text-[15px] !font-semibold !normal-case !shadow-none',
+    footer: '!bg-transparent !bg-none',
+    footerAction: '!justify-start',
+    footerActionText: '!text-[#3C5263]',
+    footerActionLink: '!text-[#0B6E79] !font-semibold',
+    identityPreviewEditButton: '!text-[#0B6E79]',
+  },
 };

@@ -2,101 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="/vayu-icon.png?v=2" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/vayu-icon.png?v=2" />
     <link rel="apple-touch-icon" href="/vayu-icon.png?v=2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no" />
-    <title>VAYU — India Cyclone & Weather Intelligence</title>
-    <script>
-      // Strict Viewport & Zoom Lock (Prevents wheel/pinch/gesture/keyboard zoom)
-      (function() {
-        function onWheel(e) {
-          if (e.ctrlKey || e.metaKey) {
-            e.preventDefault();
-          }
-        }
-        window.addEventListener('wheel', onWheel, { passive: false });
-        document.addEventListener('wheel', onWheel, { passive: false });
-
-        function onKeyDown(e) {
-          if (e.ctrlKey || e.metaKey) {
-            if (
-              e.key === '+' || e.key === '-' || e.key === '=' || e.key === '_' ||
-              e.code === 'NumpadAdd' || e.code === 'NumpadSubtract' ||
-              e.code === 'Equal' || e.code === 'Minus'
-            ) {
-              e.preventDefault();
-            }
-          }
-        }
-        window.addEventListener('keydown', onKeyDown, { passive: false });
-
-        function onGesture(e) {
-          if (e.target && e.target.closest && e.target.closest('.leaflet-container')) return;
-          e.preventDefault();
-        }
-        document.addEventListener('gesturestart', onGesture, { passive: false });
-        document.addEventListener('gesturechange', onGesture, { passive: false });
-        document.addEventListener('gestureend', onGesture, { passive: false });
-
-        function onTouchMove(e) {
-          if (e.touches && e.touches.length > 1) {
-            if (e.target && e.target.closest && e.target.closest('.leaflet-container')) return;
-            e.preventDefault();
-          }
-        }
-        document.addEventListener('touchmove', onTouchMove, { passive: false });
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live cyclone situation for the Bay of Bengal and Arabian Sea from IMD, JTWC, GDACS and NDMA, with AI analysis and a tamper-proof warning ledger." />
+    <meta name="theme-color" content="#EEF3F4" />
+    <title>VAYU — Cyclone intelligence and early warning for India</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script>
-      // Self-healing recovery from stale deployment chunk mismatch
-      window.addEventListener('error', function(event) {
-        var el = event.target;
-        if (el && el.tagName === 'LINK' && el.rel === 'stylesheet') {
-          console.warn('[VAYU] Primary stylesheet failed to load, activating fallback...', el.href);
-          var fallback = document.getElementById('vayu-fallback-style');
-          if (!fallback) {
-            var link = document.createElement('link');
-            link.id = 'vayu-fallback-style';
-            link.rel = 'stylesheet';
-            link.href = '/assets/style.css?t=' + Date.now();
-            document.head.appendChild(link);
-          }
-          var reloadKey = 'vayu_css_reload_' + (el.href || '').split('/').pop().split('?')[0];
-          if (!sessionStorage.getItem(reloadKey)) {
-            sessionStorage.setItem(reloadKey, '1');
-            setTimeout(function() { window.location.reload(true); }, 500);
-          }
-        }
-      }, true);
-    </script>
-    <script>
-      (function() {
-        try {
-          localStorage.removeItem('theme');
-          document.documentElement.classList.remove('dark');
-          document.documentElement.style.colorScheme = 'light';
-          var savedFont = localStorage.getItem('vayu_font_offset');
-          if (savedFont !== null) {
-            var map = { '-3': 75, '-2': 85, '-1': 92, '0': 100, '1': 110, '2': 125, '3': 140, '4': 155 };
-            var pct = map[savedFont] || 100;
-            document.documentElement.style.fontSize = pct + '%';
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   </head>
-  <body style="margin: 0; background-color: #F8FAFC;">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
