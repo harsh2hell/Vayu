@@ -85,8 +85,8 @@ export default function Overview() {
   const reload = () => { overview.reload(); sources.reload(); ledger.reload(); };
 
   return (
-    <div className="grid gap-12">
-      <header className="grid gap-4">
+    <div className="grid gap-6">
+      <header className="grid gap-4 pb-2">
         <p className="text-ink-2">Duty overview, {formatIST(new Date())}</p>
         {overview.error && !o ? <Notice tone="error" title="The VAYU server is not answering">{overview.error.message}</Notice>
           : !sit ? <Skeleton className="h-12 w-3/4" />
@@ -98,7 +98,7 @@ export default function Overview() {
       </header>
 
       {o && (
-        <dl className="grid grid-cols-2 gap-6 border-y border-rule py-6 md:grid-cols-4">
+        <dl className="panel grid grid-cols-2 gap-6 p-6 md:grid-cols-4">
           <Stat label="Active storms" value={o.active_count} note={`${o.storms.length} in the last 60 days`} />
           <Stat label="Cyclone alerts from government" value={o.cyclone_alerts} note="NDMA SACHET" />
           <Stat label="Disturbance watch" value={o.disturbance_watch ? 'Yes' : 'None'} note="JTWC daily advisory" />
@@ -128,7 +128,7 @@ export default function Overview() {
         )}
       </Section>
 
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Source health" aside={<RefreshButton onDone={reload} />}>
           {!sources.data ? <Skeleton className="h-24 w-full" /> : (
             <ul className="grid gap-3">
@@ -153,7 +153,7 @@ export default function Overview() {
             <ul className="grid gap-3">
               {ledger.data.blocks.map((b) => (
                 <li key={b.height} className="flex gap-3">
-                  <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-paper">{b.height}</span>
+                  <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sea-wash text-xs font-semibold text-sea-deep">{b.height}</span>
                   <span className="min-w-0">
                     <span className="block truncate font-medium">{b.title}</span>
                     <span className="block text-sm text-ink-3">{KIND[b.kind] || b.kind}, {formatIST(b.created_at)}</span>

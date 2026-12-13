@@ -7,10 +7,10 @@ import { formatIST } from '../../lib/format';
 import { toPortalPath } from '../../utils/domain';
 
 const LEVELS = [
-  { id: 'WATCH', label: 'Watch', help: 'A system may affect the area in the next 72 hours.', color: '#F2C230' },
-  { id: 'ALERT', label: 'Alert', help: 'Bad weather is likely in the next 48 hours.', color: '#E8772E' },
-  { id: 'WARNING', label: 'Warning', help: 'Bad weather is expected in the next 24 hours.', color: '#C8322B' },
-  { id: 'EVACUATE', label: 'Evacuate', help: 'People in the named area must move to shelters now.', color: '#8E1F19' },
+  { id: 'WATCH', label: 'Watch', help: 'A system may affect the area in the next 72 hours.', color: '#EAB308' },
+  { id: 'ALERT', label: 'Alert', help: 'Bad weather is likely in the next 48 hours.', color: '#F97316' },
+  { id: 'WARNING', label: 'Warning', help: 'Bad weather is expected in the next 24 hours.', color: '#E11D48' },
+  { id: 'EVACUATE', label: 'Evacuate', help: 'People in the named area must move to shelters now.', color: '#9F1239' },
 ];
 const levelOf = (id) => LEVELS.find((l) => l.id === id) || LEVELS[0];
 
@@ -51,7 +51,7 @@ function WarningForm({ storms, onIssued }) {
         <legend className="mb-1 font-medium">Warning level</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {LEVELS.map((l) => (
-            <label key={l.id} className={`flex cursor-pointer gap-3 rounded-md border p-3 ${form.level === l.id ? 'border-ink bg-sheet' : 'border-rule bg-sheet/60 hover:bg-sheet'}`}
+            <label key={l.id} className={`flex cursor-pointer gap-3 rounded-xl border p-3.5 ${form.level === l.id ? 'border-sea bg-sea-wash/50' : 'border-rule bg-sheet hover:bg-paper'}`}
               style={form.level === l.id ? { boxShadow: `inset 4px 0 0 ${l.color}` } : undefined}>
               <input type="radio" name="level" value={l.id} checked={form.level === l.id} onChange={set('level')} className="mt-1 accent-sea" />
               <span><span className="font-semibold">{l.label}</span><span className="block text-sm text-ink-2">{l.help}</span></span>
@@ -85,16 +85,16 @@ export default function IssueWarning() {
   const issued = (ledger.data?.blocks || []).filter((b) => b.kind === 'VAYU_WARNING');
 
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-6">
       <header className="max-w-[68ch]">
-        <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">Issue a warning</h1>
+        <h1 className="display text-[clamp(1.9rem,3vw,2.5rem)]">Issue a warning</h1>
         <p className="mt-3 text-lg text-ink-2">
           Write a warning for the public. VAYU seals it into the ledger with your account, so anyone can later prove
           what was said, when, and by whom.
         </p>
       </header>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-        <WarningForm storms={overview.data?.storms || []} onIssued={ledger.reload} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="panel p-5 sm:p-6"><WarningForm storms={overview.data?.storms || []} onIssued={ledger.reload} /></div>
         <Section title="Warnings issued from VAYU" aside={<Link className="link text-sm" to={toPortalPath('ledger')}>Ledger</Link>}>
           {!ledger.data ? <Skeleton className="h-20 w-full" /> : issued.length === 0 ? <p className="text-ink-2">No warnings issued yet.</p> : (
             <ul className="grid gap-4">

@@ -161,20 +161,20 @@ function Hindcast() {
       <div>
         {mapStorm && (
           <ChartMap storms={[mapStorm]} fit="storms" height={520} label={`Best track of ${storm.name}`}>
-            {result?.cone && <Polygon positions={result.cone} pathOptions={{ color: '#0B6E79', weight: 1, fillOpacity: 0.1, dashArray: '2 4' }} />}
-            {result && <Polyline positions={[[result.start_fix.lat, result.start_fix.lon], ...result.forecast.map((f) => [f.lat, f.lon])]} pathOptions={{ color: '#0B6E79', weight: 3, dashArray: '1 6', lineCap: 'round' }} />}
+            {result?.cone && <Polygon positions={result.cone} pathOptions={{ color: '#2E5BFF', weight: 1, fillOpacity: 0.1, dashArray: '2 4' }} />}
+            {result && <Polyline positions={[[result.start_fix.lat, result.start_fix.lon], ...result.forecast.map((f) => [f.lat, f.lon])]} pathOptions={{ color: '#2E5BFF', weight: 3, dashArray: '1 6', lineCap: 'round' }} />}
             {result?.forecast.map((f) => (
-              <CircleMarker key={f.lead_hours} center={[f.lat, f.lon]} radius={4} pathOptions={{ color: '#0B6E79', fillColor: '#0B6E79', fillOpacity: 1 }}>
+              <CircleMarker key={f.lead_hours} center={[f.lat, f.lon]} radius={4} pathOptions={{ color: '#2E5BFF', fillColor: '#2E5BFF', fillOpacity: 1 }}>
                 <Tooltip>{`+${f.lead_hours} h forecast${f.error_km != null ? `, ${f.error_km} km off` : ''}`}</Tooltip>
               </CircleMarker>
             ))}
             {result?.forecast.filter((f) => f.actual_lat != null).map((f) => (
-              <Circle key={`a${f.lead_hours}`} center={[f.actual_lat, f.actual_lon]} radius={8000} pathOptions={{ color: '#0E2233', weight: 2, fill: false }} />
+              <Circle key={`a${f.lead_hours}`} center={[f.actual_lat, f.actual_lon]} radius={8000} pathOptions={{ color: '#0A1222', weight: 2, fill: false }} />
             ))}
           </ChartMap>
         )}
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-2">
-          <li className="flex items-center gap-2"><span className="inline-block h-[3px] w-6 bg-[#7E97A4]" />Actual best track</li>
+          <li className="flex items-center gap-2"><span className="inline-block h-[3px] w-6 bg-[#94A3B8]" />Actual best track</li>
           <li className="flex items-center gap-2"><span className="inline-block w-6 border-t-2 border-dotted border-sea" />VAYU forecast with uncertainty cone</li>
           <li className="flex items-center gap-2"><span className="inline-block h-3 w-3 rounded-full border-2 border-ink" />Where the storm actually was</li>
         </ul>
@@ -185,9 +185,9 @@ function Hindcast() {
 
 export default function AiTools() {
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-6">
       <header className="max-w-[70ch]">
-        <h1 className="display text-[clamp(2rem,4vw,2.75rem)]">AI tools</h1>
+        <h1 className="display text-[clamp(1.9rem,3vw,2.5rem)]">AI tools</h1>
         <p className="mt-3 text-lg text-ink-2">
           VAYU's three models, trained on North Indian Ocean cyclones: a MobileNetV3 storm-centre detector, a ResNet-18
           Dvorak pattern classifier and a GRU track forecaster with Monte Carlo uncertainty. Try them on your own images

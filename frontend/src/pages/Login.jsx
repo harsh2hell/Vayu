@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { SignIn, SignUp, useUser } from '@clerk/clerk-react';
 import ChartMap from '../components/ChartMap';
-import { CycloneGlyph, Skeleton } from '../components/ui';
+import { Logo, Skeleton } from '../components/ui';
 import { AuthConfigurationNotice } from '../components/auth/ClerkAuth';
 import { hasClerk, hasLocalSession, localSessionAllowed, startLocalSession } from '../lib/session';
 import { clerkLightTheme } from '../utils/clerkTheme';
@@ -41,7 +41,7 @@ function LocalForm({ redirectTarget }) {
   };
   return (
     <div className="grid gap-5">
-      <div className="rounded-md border border-[#E9D48A] bg-[#FBF0CC] px-4 py-3 text-[#6B5200]">
+      <div className="rounded-xl border border-[#F3DE95] bg-[#FEF6D8] px-4 py-3 text-[#7A5A00]">
         <p className="font-semibold">Sign-in is not set up on this computer</p>
         <p className="mt-1 text-[15px]">
           No Clerk key was found, so VAYU lets you in as a local duty officer. This works only on localhost;
@@ -65,31 +65,31 @@ function LivePanel() {
   const blocks = ledger.data?.blocks?.[0] ? ledger.data.blocks[0].height + 1 : null;
 
   return (
-    <aside className="relative hidden flex-col gap-8 overflow-hidden bg-ink px-12 py-12 text-paper lg:flex" aria-label="Live situation">
-      <p className="flex items-center gap-2 text-[15px] text-[#A9BCC6]">
-        <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: sit?.tone === 'danger' ? '#C8322B' : sit?.tone === 'watch' ? '#F2C230' : '#4FB3BC' }} />
+    <aside className="relative m-3 hidden flex-col gap-8 overflow-hidden rounded-[28px] bg-night px-12 py-12 text-white lg:flex" aria-label="Live situation">
+      <p className="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[13px] font-medium text-[#CBD5E1]">
+        <span aria-hidden className="live-dot h-2 w-2 rounded-full" style={{ background: sit?.tone === 'danger' ? '#E11D48' : sit?.tone === 'watch' ? '#EAB308' : '#22D3EE' }} />
         Right now over the North Indian Ocean, {formatIST(new Date(), { time: false })}
       </p>
       {sit
-        ? <p className="display max-w-[22ch] text-[clamp(1.75rem,2.6vw,2.5rem)]">{sit.headline}</p>
+        ? <p className="display max-w-[22ch] text-[clamp(1.9rem,2.7vw,2.6rem)]">{sit.headline}</p>
         : <div className="grid gap-3"><span className="h-10 w-full animate-pulse rounded bg-white/10" /><span className="h-10 w-2/3 animate-pulse rounded bg-white/10" /></div>}
 
-      <div className="overflow-hidden rounded-md ring-1 ring-white/15">
-        <ChartMap storms={list} height={430} label="Map of current and recent storms" />
+      <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <ChartMap storms={list} height={430} theme="dark" frame="" label="Map of current and recent storms" />
       </div>
 
-      <dl className="mt-auto grid grid-cols-3 gap-6 border-t border-white/15 pt-6">
-        <div>
-          <dt className="text-sm text-[#A9BCC6]">Sources answering</dt>
-          <dd className="num mt-1 text-2xl font-semibold">{o ? `${o.sources_online} of ${o.sources_total}` : '…'}</dd>
+      <dl className="mt-auto grid grid-cols-3 gap-4">
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+          <dt className="text-[13px] text-[#94A3B8]">Sources answering</dt>
+          <dd className="num mt-1 font-display text-2xl font-semibold">{o ? `${o.sources_online} of ${o.sources_total}` : '…'}</dd>
         </div>
-        <div>
-          <dt className="text-sm text-[#A9BCC6]">Sealed ledger records</dt>
-          <dd className="num mt-1 text-2xl font-semibold">{blocks ?? '…'}</dd>
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+          <dt className="text-[13px] text-[#94A3B8]">Sealed ledger records</dt>
+          <dd className="num mt-1 font-display text-2xl font-semibold">{blocks ?? '…'}</dd>
         </div>
-        <div>
-          <dt className="text-sm text-[#A9BCC6]">Last update</dt>
-          <dd className="mt-1 text-2xl font-semibold">{o?.updated_at ? timeAgo(o.updated_at) : '…'}</dd>
+        <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
+          <dt className="text-[13px] text-[#94A3B8]">Last update</dt>
+          <dd className="mt-1 font-display text-2xl font-semibold">{o?.updated_at ? timeAgo(o.updated_at) : '…'}</dd>
         </div>
       </dl>
     </aside>
@@ -105,18 +105,15 @@ export default function Login({ initialMode }) {
   if (!hasClerk() && !localSessionAllowed()) return <AuthConfigurationNotice />;
 
   return (
-    <div className="grid min-h-screen bg-paper lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="grid min-h-screen bg-sheet lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       <div className="flex flex-col px-6 py-8 sm:px-12 lg:px-16">
         <header className="flex items-center justify-between">
-          <a href={getWebsiteUrl()} className="flex items-center gap-2.5" aria-label="VAYU home">
-            <CycloneGlyph size={26} color="#0E2233" />
-            <span className="text-xl font-bold" style={{ fontStretch: '125%' }}>VAYU</span>
-          </a>
+          <a href={getWebsiteUrl()} aria-label="VAYU home"><Logo /></a>
           <a href={getWebsiteUrl()} className="link text-[15px]">Back to the live situation</a>
         </header>
 
         <main className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-12">
-          <h1 className="display text-[clamp(2.25rem,4vw,3rem)]">{signUp ? 'Request officer access' : 'Officer sign-in'}</h1>
+          <h1 className="display text-[clamp(2.25rem,3.6vw,2.9rem)]">{signUp ? 'Request officer access' : 'Officer sign-in'}</h1>
           <p className="mt-3 text-lg text-ink-2">
             For IMD, NDMA and state disaster management staff. The public site stays open to everyone.
           </p>
@@ -125,7 +122,7 @@ export default function Login({ initialMode }) {
             {hasClerk() ? <ClerkForm redirectTarget={redirectTarget} signUp={signUp} /> : <LocalForm redirectTarget={redirectTarget} />}
           </div>
 
-          <div className="mt-10 border-t border-rule pt-6">
+          <div className="mt-10 rounded-2xl border border-rule bg-paper p-5">
             <h2 className="font-semibold">Once signed in you can</h2>
             <dl className="mt-3 grid gap-3">
               {CAN_DO.map(([t, d]) => (

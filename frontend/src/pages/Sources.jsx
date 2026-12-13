@@ -23,9 +23,9 @@ export default function Sources({ officer = false }) {
     catch (e) { setFetchError(e.message); setFetching(false); }
   };
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-6">
       <header className="max-w-[70ch]">
-        <h1 className="display text-[clamp(2rem,4vw,3rem)]">Data sources</h1>
+        <h1 className="display text-[clamp(2rem,3.4vw,2.75rem)]">Data sources</h1>
         <p className="mt-3 text-lg text-ink-2">
           VAYU invents nothing. Each value on this site comes from one of these sources, checked on its own schedule.
           When a source is down, VAYU keeps its last good data and says so.
@@ -39,9 +39,9 @@ export default function Sources({ officer = false }) {
       </header>
       {error && !data && <Notice tone="error" title="Could not reach the VAYU server">{error.message}</Notice>}
       {!data ? <Skeleton className="h-64 w-full" /> : (
-        <ul>
+        <ul className="panel divide-y divide-rule px-5 sm:px-6">
           {data.sources.map((s) => (
-            <li key={s.id} className="rule-top grid gap-2 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:gap-8">
+            <li key={s.id} className="grid gap-2 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:gap-8">
               <div>
                 <a className="font-semibold hover:underline" href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
               </div>

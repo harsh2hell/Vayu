@@ -5,9 +5,9 @@ import { useLive } from '../lib/useLive';
 import { formatIST, timeAgo } from '../lib/format';
 
 const SEVERITY = {
-  Extreme: { bg: '#F6DCDA', fg: '#8E1F19' },
-  Severe: { bg: '#FBE6D6', fg: '#8A3B0B' },
-  Moderate: { bg: '#FBF0CC', fg: '#6B5200' },
+  Extreme: { bg: '#FFE4E8', fg: '#9F1239' },
+  Severe: { bg: '#FFEDD9', fg: '#9A3A0A' },
+  Moderate: { bg: '#FEF6D8', fg: '#7A5A00' },
 };
 
 export default function Warnings() {
@@ -17,9 +17,9 @@ export default function Warnings() {
   const advisory = bulletins.data?.jtwc_advisory;
 
   return (
-    <div className="grid gap-10">
+    <div className="grid gap-6">
       <header className="max-w-[70ch]">
-        <h1 className="display text-[clamp(2rem,4vw,3rem)]">Warnings</h1>
+        <h1 className="display text-[clamp(2rem,3.4vw,2.75rem)]">Warnings</h1>
         <p className="mt-3 text-lg text-ink-2">
           Official public alerts from India's Common Alerting Protocol system (NDMA SACHET), where IMD, state disaster
           authorities and INCOIS publish warnings, plus the latest IMD and JTWC bulletins.
@@ -57,11 +57,11 @@ export default function Warnings() {
             {cycloneOnly ? 'Turn the filter off to see all current weather alerts across India.' : null}
           </Notice>
         ) : (
-          <ul>
+          <ul className="divide-y divide-rule">
             {alerts.data.items.map((a) => {
               const sev = SEVERITY[a.cap?.severity];
               return (
-                <li key={a.id} className="rule-top py-4">
+                <li key={a.id} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <p className="max-w-[80ch] font-medium">{a.title}</p>
                     {sev && <span className="rounded px-2 py-0.5 text-sm font-semibold" style={{ background: sev.bg, color: sev.fg }}>{a.cap.severity}</span>}

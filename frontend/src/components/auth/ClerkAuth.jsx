@@ -8,7 +8,7 @@ import { CycloneGlyph } from '../ui';
 function Waiting({ children }) {
   return (
     <div className="grid min-h-screen place-items-center bg-paper text-ink-2" role="status">
-      <span className="flex items-center gap-3"><CycloneGlyph size={22} color="#0B6E79" spin />{children}</span>
+      <span className="flex items-center gap-3"><CycloneGlyph size={22} color="#2E5BFF" spin />{children}</span>
     </div>
   );
 }
@@ -18,7 +18,7 @@ export function AuthConfigurationNotice() {
   return (
     <div className="grid min-h-screen place-items-center bg-paper px-5">
       <div className="max-w-[52ch]">
-        <CycloneGlyph size={30} color="#0E2233" />
+        <CycloneGlyph size={30} color="#0A1222" />
         <h1 className="display mt-5 text-3xl">Officer sign-in is not set up</h1>
         <p className="mt-3 text-ink-2">
           This copy of VAYU was deployed without a Clerk key, so nobody can sign in to the dashboard.

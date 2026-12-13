@@ -51,10 +51,10 @@ export function threatOf(code) {
 }
 
 export const THREAT = {
-  danger: { fill: '#C8322B', ink: '#8E1F19', wash: '#F6DCDA' },
-  alert: { fill: '#E8772E', ink: '#8A3B0B', wash: '#FBE6D6' },
-  watch: { fill: '#F2C230', ink: '#6B5200', wash: '#FBF0CC' },
-  calm: { fill: '#6C8191', ink: '#3C5263', wash: '#E2EAEC' },
+  danger: { fill: '#E11D48', ink: '#9F1239', wash: '#FFE4E8' },
+  alert: { fill: '#F97316', ink: '#9A3A0A', wash: '#FFEDD9' },
+  watch: { fill: '#EAB308', ink: '#7A5A00', wash: '#FEF6D8' },
+  calm: { fill: '#8391A7', ink: '#475569', wash: '#EEF1F6' },
 };
 
 export const STATUS_TEXT = {

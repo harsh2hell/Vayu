@@ -70,11 +70,11 @@ export default function StormDetail() {
   const records = (ledger.data?.blocks || []).filter((b) => JSON.stringify(b.payload).toUpperCase().includes(s.name));
 
   return (
-    <div className="grid gap-10">
-      <div>
+    <div className="grid gap-6">
+      <div className="pb-2">
         <Link to="/storms" className="link text-sm">All storms</Link>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="display text-[clamp(2.2rem,5vw,3.8rem)]">{name}</h1>
+          <h1 className="display text-[clamp(2.4rem,5vw,3.6rem)]">{name}</h1>
           <StatusChip status={s.status} />
         </div>
         <p className="mt-2 text-lg text-ink-2">
@@ -82,12 +82,12 @@ export default function StormDetail() {
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-        <div>
-          <ChartMap storms={[s]} fit="storms" height={520} label={`Track of ${name}`} />
-          <MapLegend showAi={!!s.ai_forecast} showForecast={forecast.length > 0} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+        <div className="panel p-3">
+          <ChartMap storms={[s]} fit="storms" height={520} frame="rounded-xl" label={`Track of ${name}`} />
+          <div className="px-2 pb-1"><MapLegend showAi={!!s.ai_forecast} showForecast={forecast.length > 0} /></div>
         </div>
-        <div className="grid content-start gap-6">
+        <div className="panel grid content-start gap-6 p-5 sm:p-6">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
             <Stat label="Current wind" value={fmt(s.intensity.wind_kmh, 'km/h')} note={s.intensity.gust_kmh ? `gusts ${s.intensity.gust_kmh} km/h` : null} />
             <Stat label="Peak wind" value={fmt(s.intensity.peak_wind_kmh, 'km/h')} />
@@ -124,7 +124,7 @@ export default function StormDetail() {
         </Section>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Ocean and atmosphere around the storm"><Environment env={s.environment} /></Section>
         <Section title="VAYU AI track forecast"><AiForecast ai={s.ai_forecast} /></Section>
       </div>

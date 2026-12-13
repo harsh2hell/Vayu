@@ -47,9 +47,9 @@ export default function Ledger() {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-      <header className="lg:sticky lg:top-24 lg:self-start">
-        <h1 className="display text-[clamp(2rem,4vw,3rem)]">Warning ledger</h1>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-10">
+      <header className="lg:sticky lg:top-24 lg:pt-2 lg:self-start">
+        <h1 className="display text-[clamp(2rem,3.4vw,2.75rem)]">Warning ledger</h1>
         <p className="mt-4 leading-relaxed text-ink-2">
           Every official bulletin and alert VAYU receives, and every warning its operators issue, is sealed here as a
           block. Each block carries the fingerprint (SHA-256 hash) of its content and of the block before it, the way a
@@ -79,7 +79,7 @@ export default function Ledger() {
         {!data ? <Skeleton className="h-64 w-full" /> : data.blocks.length === 0 ? (
           <Notice tone="empty" title="The ledger is empty">The first block is written when VAYU receives its first official bulletin.</Notice>
         ) : (
-          <ol aria-label="Ledger blocks, newest first">{data.blocks.map((b) => <Block key={b.height} b={b} />)}</ol>
+          <ol className="panel p-5 sm:p-7" aria-label="Ledger blocks, newest first">{data.blocks.map((b) => <Block key={b.height} b={b} />)}</ol>
         )}
       </div>
     </div>
