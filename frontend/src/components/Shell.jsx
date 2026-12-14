@@ -18,7 +18,7 @@ const NAV = [
 
 function SyncState() {
   const { data, error } = useLive(api.overview, { interval: 60000 });
-  if (error && !data) return <span className="text-sm font-medium text-danger-ink">Server unreachable</span>;
+  if (error && !data) return <span className="flex items-center gap-2 text-[13px] font-medium text-alert-ink"><span aria-hidden className="h-2 w-2 animate-pulse rounded-full bg-alert" />Waking server…</span>;
   if (!data) return <span className="text-sm text-ink-3">Connecting…</span>;
   const ok = data.sources_online === data.sources_total;
   return (

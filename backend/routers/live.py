@@ -20,7 +20,7 @@ def live_overview():
 
 @router.get("/api/live/storms")
 def live_storms():
-    return {"updated_at": hub._state["updated_at"], "storms": hub.storms()}
+    return {"updated_at": hub._state["updated_at"], "syncing": hub._state["updated_at"] is None, "storms": hub.storms()}
 
 
 @router.get("/api/live/storms/{storm_id}")

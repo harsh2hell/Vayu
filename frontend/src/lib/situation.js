@@ -1,5 +1,5 @@
 // One plain sentence for the current state of the North Indian Ocean.
-export function situation(storms) {
+export function situation(storms, { syncing = false } = {}) {
   const active = storms.filter((s) => s.status === 'ACTIVE');
   const weakening = storms.filter((s) => s.status === 'WEAKENING');
   if (active.length) {
@@ -20,6 +20,9 @@ export function situation(storms) {
       headline: `No cyclone is active. ${s.name[0] + s.name.slice(1).toLowerCase()} has weakened into a ${stage}.`,
       lead: s,
     };
+  }
+  if (syncing) {
+    return { tone: 'calm', headline: 'Fetching the latest reports from IMD, JTWC and GDACS…', lead: null, syncing: true };
   }
   return { tone: 'calm', headline: 'No cyclone is active over the Bay of Bengal or the Arabian Sea.', lead: null };
 }

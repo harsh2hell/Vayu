@@ -367,23 +367,59 @@ def _record_ledger() -> None:
 
 # ---------------------------------------------------------------- persistence
 
+def _db_snapshot(write: Optional[str] = None) -> Optional[str]:
+    """Keep the snapshot in the database too: hosts like Render wipe local disk on every restart."""
+    from ...database.db_manager import db
+    with db._cursor() as cur:
+        cur.execute("CREATE TABLE IF NOT EXISTS live_snapshot (id INTEGER PRIMARY KEY, saved_at TEXT NOT NULL, snapshot_json TEXT NOT NULL)")
+        if write is not None:
+            cur.execute(db._format_sql(
+                "INSERT INTO live_snapshot (id, saved_at, snapshot_json) VALUES (1, %s, %s) "
+                "ON CONFLICT (id) DO UPDATE SET saved_at = EXCLUDED.saved_at, snapshot_json = EXCLUDED.snapshot_json"),
+                (iso(utc_now()), write))
+            return None
+        cur.execute("SELECT snapshot_json FROM live_snapshot WHERE id = 1")
+        row = cur.fetchone()
+        if not row:
+            return None
+        return row["snapshot_json"] if not isinstance(row, (tuple, list)) else row[0]
+
+
 def _save_snapshot() -> None:
+    with _lock:
+        snap = {"raw": _state["raw"], "status": _state["status"], "storms": _state["storms"], "updated_at": _state["updated_at"]}
+    text = json.dumps(snap, default=str)
     try:
         SNAPSHOT_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with _lock:
-            snap = {"raw": _state["raw"], "status": _state["status"], "storms": _state["storms"], "updated_at": _state["updated_at"]}
         tmp = SNAPSHOT_FILE.with_suffix(".tmp")
-        tmp.write_text(json.dumps(snap, default=str))
+        tmp.write_text(text)
         tmp.replace(SNAPSHOT_FILE)
     except Exception as e:
-        logger.warning(f"[live] snapshot save failed: {e}")
+        logger.warning(f"[live] snapshot file save failed: {e}")
+    try:
+        _db_snapshot(write=text)
+    except Exception as e:
+        logger.warning(f"[live] snapshot database save failed: {e}")
 
 
 def _load_snapshot() -> None:
-    if not SNAPSHOT_FILE.exists() or _state["storms"]:
+    if _state["storms"]:
+        return
+    text = None
+    try:
+        if SNAPSHOT_FILE.exists():
+            text = SNAPSHOT_FILE.read_text()
+    except Exception as e:
+        logger.warning(f"[live] snapshot file load failed: {e}")
+    if text is None:
+        try:
+            text = _db_snapshot()
+        except Exception as e:
+            logger.warning(f"[live] snapshot database load failed: {e}")
+    if not text:
         return
     try:
-        snap = json.loads(SNAPSHOT_FILE.read_text())
+        snap = json.loads(text)
         _state["storms"] = snap.get("storms", [])
         _state["updated_at"] = snap.get("updated_at")
         for sid, st in (snap.get("status") or {}).items():
@@ -392,6 +428,7 @@ def _load_snapshot() -> None:
             _state["status"][sid] = {**st, "from_snapshot": True}
         # GDACS events hold datetimes; they are rebuilt on the first refresh, so only keep the rest.
         _state["raw"] = {k: v for k, v in (snap.get("raw") or {}).items() if k not in ("gdacs", "gdacs_season")}
+        logger.info(f"[live] restored snapshot from {snap.get('updated_at')}")
     except Exception as e:
         logger.warning(f"[live] snapshot load failed: {e}")
 

@@ -94,7 +94,8 @@ app.add_middleware(
 # -------------------------------------------------------------
 # Lightweight Orchestrator Liveness Probe (Render / Koyeb)
 # -------------------------------------------------------------
-@app.get("/health")
+# HEAD is accepted too: uptime monitors such as UptimeRobot check with HEAD requests.
+@app.api_route("/health", methods=["GET", "HEAD"])
 def liveness_check():
     """Ultra-lightweight liveness probe for cloud orchestrators. Responds immediately with status OK."""
     return {"status": "OK"}
@@ -230,7 +231,7 @@ class AlertCreationRequest(BaseModel):
 # -------------------------------------------------------------
 # Base Endpoints
 # -------------------------------------------------------------
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check():
     """Health check endpoint to verify backend operational status, active models, and background workers."""
     db_status = db.health_check()

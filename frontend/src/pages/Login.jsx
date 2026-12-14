@@ -60,7 +60,7 @@ function LivePanel() {
   const overview = useLive(api.overview, { interval: 60000 });
   const ledger = useLive(() => api.ledger(1), { interval: 120000 });
   const list = storms.data?.storms || [];
-  const sit = storms.data ? situation(list) : null;
+  const sit = storms.data ? situation(list, { syncing: storms.data.syncing }) : null;
   const o = overview.data;
   const blocks = ledger.data?.blocks?.[0] ? ledger.data.blocks[0].height + 1 : null;
 

@@ -27,7 +27,7 @@ export default function Home() {
   const ocean = useLive(api.ocean, { interval: 1800000 });
 
   const list = storms.data?.storms || [];
-  const sit = storms.data ? situation(list) : null;
+  const sit = storms.data ? situation(list, { syncing: storms.data.syncing }) : null;
   const lead = sit?.lead;
   const nationalBulletin = bulletins.data?.latest?.find((b) => b.label === 'National Bulletin') || bulletins.data?.latest?.[0];
   const accent = { danger: '#E11D48', watch: '#EAB308', calm: '#2E5BFF' }[sit?.tone || 'calm'];
@@ -47,7 +47,14 @@ export default function Home() {
               {sit ? SEA[sit.tone] : 'Connecting'}, North Indian Ocean, {formatIST(new Date(), { time: false })}
             </p>
             {storms.error && !storms.data ? (
-              <Notice tone="error" title="Live data is unavailable">{storms.error.message}</Notice>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5" role="status">
+                <p className="font-semibold">Waking the VAYU server…</p>
+                <p className="mt-1 text-[15px] text-[#CBD5E1]">
+                  When nobody has visited for a while the server sleeps, and starting it takes up to a minute or two.
+                  This page keeps trying by itself.
+                </p>
+                <p className="mt-2 text-[13px] text-[#64748B]">Last attempt: {storms.error.message}</p>
+              </div>
             ) : !sit ? (
               <div className="grid gap-3"><span className="h-12 w-full animate-pulse rounded-xl bg-white/10" /><span className="h-12 w-2/3 animate-pulse rounded-xl bg-white/10" /></div>
             ) : (

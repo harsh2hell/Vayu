@@ -19,7 +19,7 @@ const DASH_NAV = [
 
 function Status() {
   const { data, error } = useLive(api.overview, { interval: 60000 });
-  if (error && !data) return <p className="text-sm font-medium text-danger-ink">Server unreachable</p>;
+  if (error && !data) return <p className="text-sm font-medium text-alert-ink">Waking the server, retrying…</p>;
   if (!data) return <p className="text-sm text-ink-3">Connecting…</p>;
   const ok = data.sources_online === data.sources_total;
   return (

@@ -81,7 +81,7 @@ export default function Overview() {
   const sources = useLive(api.sources, { interval: 30000 });
   const ledger = useLive(() => api.ledger(6), { interval: 60000 });
   const o = overview.data;
-  const sit = o ? situation(o.storms) : null;
+  const sit = o ? situation(o.storms, { syncing: o.syncing }) : null;
   const reload = () => { overview.reload(); sources.reload(); ledger.reload(); };
 
   return (

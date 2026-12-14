@@ -22,7 +22,7 @@ async function authHeader() {
   }
 }
 
-async function request(path, { method = 'GET', body, form, timeout = 20000, auth = false } = {}) {
+async function request(path, { method = 'GET', body, form, timeout = 120000, auth = false } = {}) {
   let res;
   try {
     res = await fetch(`${API_BASE}${path}`, {
@@ -33,7 +33,7 @@ async function request(path, { method = 'GET', body, form, timeout = 20000, auth
     });
   } catch (e) {
     throw new ApiError(e.name === 'TimeoutError'
-      ? 'The VAYU server took too long to answer.'
+      ? 'The VAYU server took too long to answer. It may still be starting up.'
       : 'Cannot reach the VAYU server. Check that the backend is running.', 0);
   }
   const isJson = (res.headers.get('content-type') || '').includes('application/json');
